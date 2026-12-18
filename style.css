@@ -1,0 +1,792 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    background: #100c09;
+    font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+img {
+    -webkit-user-drag: none;
+}
+
+/* ゲーム画面 */
+
+#game {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    transform-origin: center;
+    background: #493326;
+    color: #f2dfb5;
+}
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    padding: 30px;
+}
+
+.screen.active {
+    display: flex;
+    animation: fade-in 0.4s ease;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* タイトル画面 */
+
+#title-screen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #79583b,
+            #302017
+        );
+}
+
+#title-screen::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 3px double #b89b60;
+    pointer-events: none;
+}
+
+.title-decoration {
+    color: #c4a66b;
+    font-size: 20px;
+    letter-spacing: 5px;
+}
+
+.title-area {
+    text-align: center;
+}
+
+h1 {
+    font-size: 68px;
+    letter-spacing: 8px;
+    margin: 18px 0;
+    text-shadow: 3px 4px 5px #21150e;
+}
+
+.subtitle {
+    color: #d6bf8e;
+    font-size: 20px;
+    letter-spacing: 4px;
+}
+
+.title-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 10px 0;
+}
+
+/* 共通ボタン */
+
+button {
+    font-family: inherit;
+    color: #493321;
+    background: linear-gradient(#f2e5c7, #cdb58a);
+    border: 2px solid #ac8b50;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #302017;
+    transition: 0.15s;
+}
+
+button:hover:not(:disabled) {
+    background: #fff0cc;
+    filter: brightness(1.08);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #302017;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.title-menu button {
+    width: 360px;
+    height: 62px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* ナゾ選択画面 */
+
+#select-screen {
+    flex-direction: column;
+    gap: 20px;
+    background: linear-gradient(#62452e, #35241a);
+}
+
+.select-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.select-header h2 {
+    font-size: 34px;
+    letter-spacing: 6px;
+}
+
+#back-button {
+    width: 140px;
+    height: 45px;
+    font-size: 20px;
+}
+
+#clear-count {
+    width: 180px;
+    text-align: right;
+    font-size: 20px;
+}
+
+#question-list {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: repeat(10, 1fr);
+    padding: 12px 20px;
+    background: linear-gradient(#f1e3c1, #dfc79c);
+    border: 4px double #a28450;
+    border-radius: 5px;
+}
+
+.question-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 4px 15px;
+    color: #493321;
+    border-bottom: 1px solid #bda57c;
+    cursor: pointer;
+}
+
+.question-item:last-child {
+    border-bottom: none;
+}
+
+.question-item:hover {
+    background: rgba(130, 90, 40, 0.12);
+}
+
+.question-number {
+    width: 80px;
+    padding: 5px;
+    text-align: center;
+    background: #785638;
+    color: #f4e5c2;
+    border-radius: 4px;
+    font-size: 20px;
+}
+
+.question-title {
+    flex: 1;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.question-status {
+    font-size: 18px;
+    color: #907753;
+}
+
+.question-item.cleared .question-status {
+    color: #477347;
+    font-weight: bold;
+}
+
+/* ナゾ解答画面 */
+
+#question-screen {
+    flex-direction: column;
+    gap: 18px;
+    background: linear-gradient(#62452e, #35241a);
+}
+
+.question-header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+#question-back {
+    width: 140px;
+    height: 45px;
+    font-size: 20px;
+}
+
+#question-id {
+    font-size: 24px;
+    color: #d6bf8e;
+}
+
+#current-question-title {
+    font-size: 34px;
+    letter-spacing: 4px;
+}
+
+.question-paper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 50px;
+    background: linear-gradient(#f1e3c1, #dfc79c);
+    border: 4px double #a28450;
+    border-radius: 5px;
+    color: #493321;
+}
+
+#question-text {
+    font-size: 30px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    flex-shrink: 0;
+}
+
+/* 長文用 */
+
+#question-text.long-text {
+    font-size: 25px;
+    line-height: 1.65;
+}
+
+/* タイプライター演出 */
+
+#question-text.typing::after {
+    content: "▌";
+    color: #92754c;
+    animation: cursor-blink 0.6s infinite;
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+#question-image {
+    display: block;
+    max-width: 100%;
+    max-height: 140px;
+    object-fit: contain;
+    margin: 12px auto;
+    flex-shrink: 0;
+    animation: fade-in 0.5s ease;
+}
+
+#answer-area {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#answer-area.reveal {
+    animation: fade-in 0.4s ease;
+}
+
+/* 日付・数字選択 */
+
+.date-answer-container,
+.number-answer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.date-answer,
+.number-answer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.date-spinner {
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+}
+
+.date-arrow {
+    height: 34px;
+    font-size: 19px;
+    color: #785638;
+    box-shadow: 0 2px 0 #a28450;
+}
+
+.date-number {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    font-weight: bold;
+    background: linear-gradient(#fff4d8, #e5cda0);
+    border: 3px solid #a28450;
+    border-radius: 5px;
+}
+
+.date-unit {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.answer-instruction {
+    color: #907753;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* 長文問題の数字入力欄 */
+
+.number-answer-container {
+    gap: 6px;
+}
+
+.number-answer .date-spinner {
+    width: 110px;
+}
+
+.number-answer .date-arrow {
+    height: 25px;
+    font-size: 16px;
+}
+
+.number-answer .date-number {
+    height: 58px;
+    font-size: 44px;
+}
+
+.number-answer-container .answer-instruction {
+    font-size: 15px;
+}
+
+/* アルファベット入力 */
+
+.letter-answer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.letter-input {
+    width: 100px;
+    height: 85px;
+    border: 3px solid #a28450;
+    border-radius: 6px;
+    background: #fff3d6;
+    color: #493321;
+    font-family: Georgia, serif;
+    font-size: 58px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    outline: none;
+    caret-color: #785638;
+}
+
+.letter-input:focus {
+    border-color: #785638;
+    box-shadow: 0 0 12px #b89b6080;
+}
+
+/* 解答ボタン */
+
+.question-footer {
+    height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#submit-answer {
+    width: 280px;
+    height: 58px;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* 正誤発表前の演出 */
+
+#judgement-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    background: rgba(20, 12, 6, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 0.25s ease;
+}
+
+.judgement-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.judgement-symbol {
+    font-family: Georgia, serif;
+    font-size: 160px;
+    color: #d6bf8e;
+    text-shadow: 0 0 30px #a2845060;
+    animation: judgement-pulse 0.6s infinite alternate;
+}
+
+@keyframes judgement-pulse {
+    from {
+        transform: scale(0.92);
+        opacity: 0.65;
+    }
+
+    to {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+.judgement-text {
+    font-size: 32px;
+    letter-spacing: 8px;
+    color: #e8d5ad;
+}
+
+.judgement-dots {
+    display: flex;
+    gap: 18px;
+}
+
+.judgement-dots span {
+    width: 12px;
+    height: 12px;
+    background: #d6bf8e;
+    border-radius: 50%;
+    animation: dot-pulse 0.6s infinite alternate;
+}
+
+.judgement-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.judgement-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes dot-pulse {
+    from { opacity: 0.15; }
+    to { opacity: 1; }
+}
+
+/* 正解・不正解画面 */
+
+#result-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 21;
+    background: rgba(20, 12, 6, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fade-in 0.25s ease;
+}
+
+.result-panel {
+    width: 850px;
+    max-height: 660px;
+    padding: 45px;
+    background: linear-gradient(#f1e3c1, #dfc79c);
+    border: 6px double #a28450;
+    border-radius: 8px;
+    color: #493321;
+    text-align: center;
+    animation: result-appear 0.35s ease-out;
+}
+
+@keyframes result-appear {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#result-title {
+    font-size: 70px;
+    letter-spacing: 10px;
+    margin-bottom: 25px;
+}
+
+#result-title.correct {
+    color: #487344;
+}
+
+#result-title.incorrect {
+    color: #a13c32;
+}
+
+#result-explanation {
+    font-size: 27px;
+    line-height: 1.8;
+    text-align: left;
+    white-space: pre-wrap;
+}
+
+#result-button {
+    width: 260px;
+    height: 55px;
+    margin-top: 30px;
+    font-size: 24px;
+}
+
+/* 解説画像 */
+
+.result-panel.has-image {
+    width: 1040px;
+    padding: 20px 35px;
+}
+
+.result-panel.has-image #result-title {
+    font-size: 52px;
+    margin-bottom: 8px;
+}
+
+.result-panel.has-image #result-explanation {
+    font-size: 24px;
+    text-align: center;
+}
+
+#result-image {
+    display: block;
+    width: 100%;
+    max-height: 390px;
+    object-fit: contain;
+    margin: 12px auto 0;
+}
+
+.result-panel.has-image #result-button {
+    margin-top: 16px;
+}
+
+
+/* ==============================
+   パズル共通画面
+============================== */
+
+#question-screen.puzzle-mode .question-paper {
+    padding: 22px 45px;
+}
+
+#question-screen.puzzle-mode #question-text {
+    font-size: 25px;
+    line-height: 1.6;
+}
+
+#question-screen.puzzle-mode #answer-area {
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* ==============================
+   パズルその1
+   三色十字パズル
+============================== */
+
+.color-puzzle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.color-puzzle-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 22px;
+    color: #785638;
+}
+
+.legend-color {
+    width: 27px;
+    height: 27px;
+    border: 2px solid #785638;
+    border-radius: 4px;
+}
+
+.color-puzzle-body {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.color-puzzle-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    width: 340px;
+    height: 340px;
+    padding: 10px;
+    gap: 5px;
+
+    background: #785638;
+    border: 4px double #493321;
+    border-radius: 8px;
+
+    box-shadow:
+        0 5px 10px #49332140,
+        inset 0 0 10px #30201770;
+}
+
+.color-puzzle-cell {
+    min-width: 0;
+    min-height: 0;
+    border: 2px solid #493321;
+    border-radius: 5px;
+    box-shadow:
+        inset 0 2px 3px #ffffff30,
+        0 2px 2px #30201780;
+
+    transition:
+        background-color 0.15s,
+        filter 0.15s,
+        transform 0.1s;
+}
+
+.color-puzzle-cell:hover:not(:disabled) {
+    filter: brightness(1.2);
+}
+
+.color-puzzle-cell:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+.color-puzzle-cell:disabled {
+    opacity: 1;
+}
+
+.color-puzzle-controls {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.puzzle-move-label {
+    font-size: 20px;
+    color: #785638;
+    letter-spacing: 3px;
+}
+
+.puzzle-move-count {
+    width: 150px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff4d8;
+    border: 3px double #a28450;
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 52px;
+    font-weight: bold;
+}
+
+.puzzle-reset {
+    width: 150px;
+    height: 48px;
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+/* 盤面完成時の演出 */
+
+.puzzle-cleared .color-puzzle-board {
+    animation: puzzle-clear-glow 0.65s ease;
+}
+
+@keyframes puzzle-clear-glow {
+    0% {
+        box-shadow: 0 0 0 #fff4d8;
+    }
+
+    50% {
+        box-shadow:
+            0 0 35px #fff4d8,
+            0 0 15px #ffffff;
+    }
+
+    100% {
+        box-shadow: 0 0 0 #fff4d8;
+    }
+}
+
+/* 三色パズルの背景色表示修正 */
+
+.color-puzzle-cell,
+.color-puzzle-cell:hover:not(:disabled),
+.color-puzzle-cell:active:not(:disabled) {
+    background-image: none;
+}
+
+.color-puzzle-cell {
+    cursor: pointer;
+}

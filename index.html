@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ナゾ解きゲーム</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="game">
+
+    <!-- タイトル画面 -->
+    <section id="title-screen" class="screen active">
+
+        <div class="title-decoration">
+            ◆ ───────── ◆ ───────── ◆
+        </div>
+
+        <div class="title-area">
+            <p class="subtitle">MYSTERY & PUZZLE</p>
+            <h1>ナゾ解きゲーム</h1>
+            <p class="subtitle">― 全10問のナゾ ―</p>
+        </div>
+
+        <div class="title-menu">
+            <button id="new-game">はじめから</button>
+            <button id="continue-game">つづきから</button>
+            <button id="settings-button">設定</button>
+        </div>
+
+        <div class="title-decoration">
+            ◆ ───────────────── ◆
+        </div>
+
+    </section>
+
+    <!-- ナゾ選択画面 -->
+    <section id="select-screen" class="screen">
+
+        <header class="select-header">
+            <button id="back-button">〈 戻る</button>
+            <h2>ナゾ一覧</h2>
+            <span id="clear-count">解決数：0 / 10</span>
+        </header>
+
+        <div id="question-list"></div>
+
+    </section>
+
+    <!-- ナゾ解答画面 -->
+    <section id="question-screen" class="screen">
+
+        <header class="question-header">
+            <button id="question-back">〈 戻る</button>
+            <span id="question-id"></span>
+            <h2 id="current-question-title"></h2>
+        </header>
+
+        <div class="question-paper">
+
+            <div id="question-text"></div>
+
+            <img id="question-image"
+                 alt=""
+                 draggable="false"
+                 hidden>
+
+            <div id="answer-area"></div>
+
+        </div>
+
+        <footer class="question-footer">
+            <button id="submit-answer">解答する</button>
+        </footer>
+
+        <!-- 正誤発表前の演出 -->
+        <div id="judgement-overlay" hidden>
+
+            <div class="judgement-content">
+
+                <div class="judgement-symbol">?</div>
+
+                <p class="judgement-text">
+                    はたして……
+                </p>
+
+                <div class="judgement-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- 正解・不正解画面 -->
+        <div id="result-overlay" hidden>
+
+            <div class="result-panel">
+
+                <h2 id="result-title"></h2>
+
+                <p id="result-explanation"></p>
+
+                <img id="result-image"
+                     alt="解説図"
+                     draggable="false"
+                     hidden>
+
+                <button id="result-button"></button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="puzzles.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
